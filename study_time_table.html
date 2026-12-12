@@ -1,0 +1,873 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart Study Timetable</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 25px;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    color: #3457d5;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+}
+
+h2 {
+    color: #3457d5;
+    margin-top: 0;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 11px;
+    margin-top: 7px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.primary {
+    background: #3457d5;
+    color: white;
+}
+
+.secondary {
+    background: #e2e8f0;
+    color: #1e293b;
+}
+
+.remove {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.subject {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 8px;
+    align-items: end;
+    margin-bottom: 12px;
+}
+
+.result {
+    margin-top: 25px;
+}
+
+.day {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 12px;
+    background: #fff;
+}
+
+.day h3 {
+    color: #3457d5;
+}
+
+.session {
+    padding: 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.error {
+    color: red;
+    margin-top: 12px;
+}
+
+.hidden {
+    display: none;
+}
+
+@media(max-width:600px) {
+
+    body {
+        padding: 12px;
+    }
+
+    .subject {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media print {
+
+    header, form, .print-button {
+        display: none;
+    }
+
+    body {
+        background: white;
+    }
+
+    .card {
+        box-shadow: none;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+
+    <h1>Smart Study Timetable</h1>
+
+    <p>Create your personalized examination preparation schedule</p>
+
+</header>
+
+
+<form id="studyForm">
+
+
+<!-- EDUCATION DETAILS -->
+
+<div class="card">
+
+    <h2>1. Education Details</h2>
+
+    <label>Select Your Education</label>
+
+    <select id="education" required>
+
+        <option value="">Select Education</option>
+
+        <option value="Intermediate">Intermediate</option>
+
+        <option value="Degree">Degree</option>
+
+        <option value="B.Tech">B.Tech</option>
+
+        <option value="M.Tech">M.Tech</option>
+
+        <option value="Other">Others</option>
+
+    </select>
+
+
+    <div id="yearSection">
+
+        <label>Select Your Year</label>
+
+        <select id="year" required>
+
+            <option value="">Select Year</option>
+
+        </select>
+
+    </div>
+
+
+    <div id="otherSection" class="hidden">
+
+        <label>Enter Your Education Name</label>
+
+        <input type="text"
+               id="otherEducation"
+               placeholder="Enter education name">
+
+        <label>Enter Your Studying Year</label>
+
+        <input type="text"
+               id="otherYear"
+               placeholder="Enter your year">
+
+    </div>
+
+</div>
+
+
+<!-- SUBJECT DETAILS -->
+
+<div class="card">
+
+    <h2>2. Examination Subjects</h2>
+
+    <div id="subjectList"></div>
+
+    <button type="button"
+            class="secondary"
+            id="addSubject">
+
+        + Add Subject
+
+    </button>
+
+</div>
+
+
+<!-- EXAM DETAILS -->
+
+<div class="card">
+
+    <h2>3. Examination Preparation Details</h2>
+
+    <label>How Many Days Are Left For Your Exam?</label>
+
+    <input type="number"
+           id="examDays"
+           min="1"
+           max="365"
+           placeholder="Enter remaining days"
+           required>
+
+
+    <label>How Many Hours Can You Study Per Day?</label>
+
+    <input type="number"
+           id="studyHours"
+           min="0.25"
+           max="24"
+           step="0.25"
+           placeholder="Enter daily study hours"
+           required>
+
+
+    <button type="submit" class="primary">
+
+        Generate My Timetable
+
+    </button>
+
+
+    <button type="reset" class="secondary">
+
+        Clear Form
+
+    </button>
+
+
+    <p id="error" class="error"></p>
+
+</div>
+
+</form>
+
+
+<!-- GENERATED TIMETABLE -->
+
+<div id="result" class="card result hidden">
+
+    <h2>Your Personal Study Timetable</h2>
+
+    <p id="studentInfo"></p>
+
+    <div id="timetable"></div>
+
+    <button onclick="window.print()"
+            class="primary print-button">
+
+        Print Timetable
+
+    </button>
+
+</div>
+
+</div>
+
+
+<script>
+
+
+// EDUCATION YEAR OPTIONS
+
+const education = document.getElementById("education");
+
+const year = document.getElementById("year");
+
+
+const yearOptions = {
+
+    "Intermediate": ["1st Year", "2nd Year"],
+
+    "Degree": ["1st Year", "2nd Year", "3rd Year"],
+
+    "B.Tech": ["1st Year", "2nd Year", "3rd Year", "4th Year"],
+
+    "M.Tech": ["1st Year", "2nd Year"]
+
+};
+
+
+education.addEventListener("change", function() {
+
+    year.innerHTML = '<option value="">Select Year</option>';
+
+    document.getElementById("yearSection")
+        .classList.remove("hidden");
+
+    document.getElementById("otherSection")
+        .classList.add("hidden");
+
+    year.required = true;
+
+
+    if (education.value === "Other") {
+
+        document.getElementById("yearSection")
+            .classList.add("hidden");
+
+        document.getElementById("otherSection")
+            .classList.remove("hidden");
+
+        year.required = false;
+
+        document.getElementById("otherEducation").required = true;
+
+        document.getElementById("otherYear").required = true;
+
+        return;
+
+    }
+
+
+    document.getElementById("otherEducation").required = false;
+
+    document.getElementById("otherYear").required = false;
+
+
+    if (yearOptions[education.value]) {
+
+        yearOptions[education.value].forEach(function(item) {
+
+            let option = document.createElement("option");
+
+            option.value = item;
+
+            option.textContent = item;
+
+            year.appendChild(option);
+
+        });
+
+    }
+
+});
+
+
+
+// ADD SUBJECTS
+
+const subjectList = document.getElementById("subjectList");
+
+
+function addSubject() {
+
+    if (subjectList.children.length >= 20) {
+
+        alert("Maximum 20 subjects allowed.");
+
+        return;
+
+    }
+
+
+    let div = document.createElement("div");
+
+    div.className = "subject";
+
+
+    div.innerHTML = `
+
+        <div>
+
+            <label>Subject Name</label>
+
+            <input type="text"
+                   class="subjectName"
+                   placeholder="Enter subject name"
+                   required>
+
+        </div>
+
+
+        <div>
+
+            <label>Knowledge Level</label>
+
+            <select class="knowledge">
+
+                <option value="1">Good Knowledge</option>
+
+                <option value="2">Less Knowledge</option>
+
+                <option value="3">Starting From Now</option>
+
+            </select>
+
+        </div>
+
+
+        <button type="button"
+                class="remove"
+                onclick="this.parentElement.remove()">
+
+            Remove
+
+        </button>
+
+    `;
+
+
+    subjectList.appendChild(div);
+
+}
+
+
+document.getElementById("addSubject")
+    .addEventListener("click", addSubject);
+
+
+// START WITH ONE SUBJECT
+
+addSubject();
+
+
+
+// GENERATE TIMETABLE
+
+document.getElementById("studyForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+
+    document.getElementById("error").textContent = "";
+
+
+    // GET EDUCATION DETAILS
+
+    let educationName = education.value;
+
+    let yearName = year.value;
+
+
+    if (educationName === "Other") {
+
+        educationName = document
+            .getElementById("otherEducation")
+            .value.trim();
+
+        yearName = document
+            .getElementById("otherYear")
+            .value.trim();
+
+    }
+
+
+    if (!educationName || !yearName) {
+
+        document.getElementById("error").textContent =
+            "Please enter your education and year.";
+
+        return;
+
+    }
+
+
+
+    // GET EXAM DETAILS
+
+    let examDays = Number(
+        document.getElementById("examDays").value
+    );
+
+
+    let studyHours = Number(
+        document.getElementById("studyHours").value
+    );
+
+
+
+    // GET SUBJECT DETAILS
+
+    let rows = document.querySelectorAll(".subject");
+
+    if (rows.length === 0) {
+
+        document.getElementById("error").textContent =
+            "Please add at least one subject.";
+
+        return;
+
+    }
+
+
+    let subjects = [];
+
+
+    for (let row of rows) {
+
+        let name = row.querySelector(".subjectName")
+                     .value.trim();
+
+
+        let knowledge = Number(
+            row.querySelector(".knowledge").value
+        );
+
+
+        if (!name) {
+
+            document.getElementById("error").textContent =
+                "Please enter all subject names.";
+
+            return;
+
+        }
+
+
+        subjects.push({
+
+            name: name,
+
+            knowledge: knowledge
+
+        });
+
+    }
+
+
+
+    // VALIDATE EXAM DAYS
+
+    if (!Number.isInteger(examDays) ||
+        examDays < 1 || examDays > 365) {
+
+        document.getElementById("error").textContent =
+            "Enter valid examination days (1 to 365).";
+
+        return;
+
+    }
+
+
+
+    // VALIDATE STUDY HOURS
+
+    if (!Number.isFinite(studyHours) ||
+        studyHours < 0.25 || studyHours > 24) {
+
+        document.getElementById("error").textContent =
+            "Enter valid daily study hours.";
+
+        return;
+
+    }
+
+
+
+    // CONVERT HOURS INTO MINUTES
+
+    const totalMinutes = Math.round(studyHours * 60);
+
+
+    if (totalMinutes < subjects.length) {
+
+        document.getElementById("error").textContent =
+            "Your daily study time is too short for the number of subjects. Increase your study hours.";
+
+        return;
+
+    }
+
+
+
+    // SORT SUBJECTS BASED ON KNOWLEDGE
+
+    // Starting From Now = Highest Priority
+    // Less Knowledge = Medium Priority
+    // Good Knowledge = Lowest Priority
+
+    subjects.sort(function(a, b) {
+
+        return b.knowledge - a.knowledge;
+
+    });
+
+
+
+    // DISPLAY STUDENT DETAILS
+
+    document.getElementById("studentInfo").innerHTML =
+
+        "<b>Education:</b> " + escapeHTML(educationName) +
+
+        "<br><b>Year:</b> " + escapeHTML(yearName) +
+
+        "<br><b>Exam Days Remaining:</b> " + examDays +
+
+        "<br><b>Daily Study Capacity:</b> " + totalMinutes + " minutes";
+
+
+
+    // GENERATE DAILY TIMETABLE
+
+    let output = "";
+
+
+
+    // DISTRIBUTE MINUTES EQUALLY
+
+    const baseMinutes = Math.floor(
+        totalMinutes / subjects.length
+    );
+
+
+    const extraMinutes = totalMinutes % subjects.length;
+
+
+
+    // CREATE TIMETABLE FOR EVERY DAY
+
+    for (let day = 1; day <= examDays; day++) {
+
+
+        output += `
+
+            <div class="day">
+
+                <h3>Day ${day}</h3>
+
+        `;
+
+
+        subjects.forEach(function(subject, index) {
+
+
+            // DISTRIBUTE REMAINING MINUTES
+
+            let allocatedMinutes = baseMinutes;
+
+
+            if (index < extraMinutes) {
+
+                allocatedMinutes++;
+
+            }
+
+
+
+            // KNOWLEDGE PRIORITY
+
+            let level = "";
+
+
+            if (subject.knowledge === 3) {
+
+                level = "High Priority";
+
+            }
+
+            else if (subject.knowledge === 2) {
+
+                level = "Medium Priority";
+
+            }
+
+            else {
+
+                level = "Low Priority";
+
+            }
+
+
+
+            // DISPLAY TIME IN MINUTES
+
+            output += `
+
+                <div class="session">
+
+                    <b>${escapeHTML(subject.name)}</b>
+
+                    <br>
+
+                    Study Time: ${allocatedMinutes} minutes
+
+                    <br>
+
+                    Priority: ${level}
+
+                </div>
+
+            `;
+
+
+        });
+
+
+
+        output += `
+
+            <p>
+
+                Take a 15-minute break after every study session.
+
+            </p>
+
+        `;
+
+
+
+        // FINAL DAY REVISION
+
+        if (day === examDays) {
+
+            output += `
+
+                <h3>Final Day Preparation</h3>
+
+                Revise important topics and practise
+                previous examination questions.
+
+            `;
+
+        }
+
+
+        output += "</div>";
+
+
+    }
+
+
+
+    // DISPLAY FINAL TIMETABLE
+
+    document.getElementById("timetable").innerHTML = output;
+
+
+    document.getElementById("result")
+        .classList.remove("hidden");
+
+
+    document.getElementById("result")
+        .scrollIntoView({behavior: "smooth"});
+
+
+});
+
+
+
+// SAFE DISPLAY OF USER INPUT
+
+function escapeHTML(value) {
+
+    return String(value).replace(/[&<>"']/g, function(char) {
+
+        return {
+
+            "&": "&amp;",
+
+            "<": "&lt;",
+
+            ">": "&gt;",
+
+            '"': "&quot;",
+
+            "'": "&#39;"
+
+        }[char];
+
+    });
+
+}
+
+
+
+// CLEAR GENERATED RESULTS ON RESET
+
+document.getElementById("studyForm")
+.addEventListener("reset", function() {
+
+    setTimeout(function() {
+
+
+        document.getElementById("result")
+            .classList.add("hidden");
+
+
+        document.getElementById("error").textContent = "";
+
+
+        subjectList.innerHTML = "";
+
+        addSubject();
+
+
+        document.getElementById("yearSection")
+            .classList.remove("hidden");
+
+
+        document.getElementById("otherSection")
+            .classList.add("hidden");
+
+
+        year.innerHTML = '<option value="">Select Year</option>';
+
+
+    }, 0);
+
+});
+
+</script>
+
+</body>
+
+</html>
