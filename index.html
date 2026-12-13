@@ -143,6 +143,10 @@ button {
     .subject {
         grid-template-columns: 1fr;
     }
+
+    .remove {
+        margin-left: 0;
+    }
 }
 
 @media print {
@@ -165,143 +169,141 @@ button {
 
 <div class="container">
 
-<!-- DEVELOPER NAME AT THE TOP -->
+    <p class="developer-credit">Developed by Thojesh</p>
 
-<p class="developer-credit">Developed by Thojesh</p>
+    <header>
+        <h1>Smart Study Timetable</h1>
+        <p>Create your personalized examination preparation schedule</p>
+    </header>
 
-<header>
-    <h1>Smart Study Timetable</h1>
-    <p>Create your personalized examination preparation schedule</p>
-</header>
+    <form id="studyForm">
 
-<form id="studyForm">
+        <!-- EDUCATION DETAILS -->
 
-    <!-- EDUCATION DETAILS -->
+        <div class="card">
 
-    <div class="card">
+            <h2>1. Education Details</h2>
 
-        <h2>1. Education Details</h2>
+            <label for="education">Select Your Education</label>
 
-        <label for="education">Select Your Education</label>
-
-        <select id="education" required>
-            <option value="">Select Education</option>
-            <option value="Intermediate">Intermediate</option>
-            <option value="Degree">Degree</option>
-            <option value="B.Tech">B.Tech</option>
-            <option value="M.Tech">M.Tech</option>
-            <option value="Other">Others</option>
-        </select>
-
-        <div id="yearSection">
-
-            <label for="year">Select Your Year</label>
-
-            <select id="year" required>
-                <option value="">Select Year</option>
+            <select id="education" required>
+                <option value="">Select Education</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Degree">Degree</option>
+                <option value="B.Tech">B.Tech</option>
+                <option value="M.Tech">M.Tech</option>
+                <option value="Other">Others</option>
             </select>
 
+            <div id="yearSection">
+
+                <label for="year">Select Your Year</label>
+
+                <select id="year" required>
+                    <option value="">Select Year</option>
+                </select>
+
+            </div>
+
+            <div id="otherSection" class="hidden">
+
+                <label for="otherEducation">
+                    Enter Your Education Name
+                </label>
+
+                <input type="text" id="otherEducation"
+                       placeholder="Enter education name">
+
+                <label for="otherYear">
+                    Enter Your Studying Year
+                </label>
+
+                <input type="text" id="otherYear"
+                       placeholder="Enter your year">
+
+            </div>
+
         </div>
 
-        <div id="otherSection" class="hidden">
 
-            <label for="otherEducation">
-                Enter Your Education Name
-            </label>
+        <!-- SUBJECT DETAILS -->
 
-            <input type="text" id="otherEducation"
-                   placeholder="Enter education name">
+        <div class="card">
 
-            <label for="otherYear">
-                Enter Your Studying Year
-            </label>
+            <h2>2. Examination Subjects</h2>
 
-            <input type="text" id="otherYear"
-                   placeholder="Enter your year">
+            <div id="subjectList"></div>
+
+            <button type="button"
+                    class="secondary"
+                    id="addSubject">
+                + Add Subject
+            </button>
 
         </div>
 
-    </div>
+
+        <!-- EXAM DETAILS -->
+
+        <div class="card">
+
+            <h2>3. Examination Preparation Details</h2>
+
+            <label for="examDays">
+                How Many Days Are Left For Your Exam?
+            </label>
+
+            <input type="number"
+                   id="examDays"
+                   min="1"
+                   max="365"
+                   placeholder="Enter remaining days"
+                   required>
+
+            <label for="studyHours">
+                How Many Hours Can You Study Per Day?
+            </label>
+
+            <input type="number"
+                   id="studyHours"
+                   min="0.25"
+                   max="24"
+                   step="0.25"
+                   placeholder="Enter daily study hours"
+                   required>
+
+            <button type="submit" class="primary">
+                Generate My Timetable
+            </button>
+
+            <button type="reset" class="secondary">
+                Clear Form
+            </button>
+
+            <p id="error" class="error" role="alert"></p>
+
+        </div>
+
+    </form>
 
 
-    <!-- SUBJECT DETAILS -->
+    <!-- GENERATED TIMETABLE -->
 
-    <div class="card">
+    <div id="result" class="card result hidden">
 
-        <h2>2. Examination Subjects</h2>
+        <h2>Your Personal Study Timetable</h2>
 
-        <div id="subjectList"></div>
+        <p id="studentInfo"></p>
+
+        <div id="timetable"></div>
 
         <button type="button"
-                class="secondary"
-                id="addSubject">
-            + Add Subject
+                onclick="window.print()"
+                class="primary print-button">
+            Print Timetable
         </button>
 
     </div>
-
-
-    <!-- EXAM DETAILS -->
-
-    <div class="card">
-
-        <h2>3. Examination Preparation Details</h2>
-
-        <label for="examDays">
-            How Many Days Are Left For Your Exam?
-        </label>
-
-        <input type="number"
-               id="examDays"
-               min="1"
-               max="365"
-               placeholder="Enter remaining days"
-               required>
-
-        <label for="studyHours">
-            How Many Hours Can You Study Per Day?
-        </label>
-
-        <input type="number"
-               id="studyHours"
-               min="0.25"
-               max="24"
-               step="0.25"
-               placeholder="Enter daily study hours"
-               required>
-
-        <button type="submit" class="primary">
-            Generate My Timetable
-        </button>
-
-        <button type="reset" class="secondary">
-            Clear Form
-        </button>
-
-        <p id="error" class="error" role="alert"></p>
-
-    </div>
-
-</form>
-
-
-<!-- GENERATED TIMETABLE -->
-
-<div id="result" class="card result hidden">
-
-    <h2>Your Personal Study Timetable</h2>
-
-    <p id="studentInfo"></p>
-
-    <div id="timetable"></div>
-
-    <button type="button"
-            onclick="window.print()"
-            class="primary print-button">
-        Print Timetable
-    </button>
-
-</div>
 
 </div>
 
@@ -332,6 +334,8 @@ const yearOptions = {
 };
 
 
+/* EDUCATION SELECTION */
+
 education.addEventListener("change", function () {
 
     year.innerHTML = '<option value="">Select Year</option>';
@@ -345,7 +349,6 @@ education.addEventListener("change", function () {
     otherEducation.required = false;
 
     otherYear.required = false;
-
 
     if (education.value === "Other") {
 
@@ -362,7 +365,6 @@ education.addEventListener("change", function () {
         return;
 
     }
-
 
     (yearOptions[education.value] || []).forEach(function (item) {
 
@@ -430,6 +432,7 @@ function addSubject() {
         ["1", "Good Knowledge"],
         ["2", "Less Knowledge"],
         ["3", "Starting From Now"]
+
     ].forEach(function (item) {
 
         const option = document.createElement("option");
@@ -648,13 +651,85 @@ document.getElementById("studyForm")
         totalMinutes + " minutes";
 
 
-    /* DISTRIBUTE TOTAL MINUTES */
+    /* PRIORITY-BASED TIME ALLOCATION */
 
-    const baseMinutes = Math.floor(
-        totalMinutes / subjects.length
-    );
+    // Starting From Now = Weight 50
+    // Less Knowledge = Weight 40
+    // Good Knowledge = Weight 30
 
-    const extraMinutes = totalMinutes % subjects.length;
+    const totalWeight = subjects.reduce(function (sum, subject) {
+
+        if (subject.knowledge === 3) {
+            return sum + 50;
+        }
+        else if (subject.knowledge === 2) {
+            return sum + 40;
+        }
+        else {
+            return sum + 30;
+        }
+
+    }, 0);
+
+
+    /* CALCULATE TIME FOR EACH SUBJECT */
+
+    const allocations = subjects.map(function (subject) {
+
+        let weight;
+
+        if (subject.knowledge === 3) {
+            weight = 50;
+        }
+        else if (subject.knowledge === 2) {
+            weight = 40;
+        }
+        else {
+            weight = 30;
+        }
+
+        const exactTime = (totalMinutes * weight) / totalWeight;
+
+        return {
+            minutes: Math.floor(exactTime),
+            remainder: exactTime - Math.floor(exactTime)
+        };
+
+    });
+
+
+    /* DISTRIBUTE REMAINING MINUTES */
+
+    let allocatedTotal = allocations.reduce(function (sum, item) {
+
+        return sum + item.minutes;
+
+    }, 0);
+
+    let remainingMinutes = totalMinutes - allocatedTotal;
+
+
+    const remainderOrder = allocations
+        .map(function (item, index) {
+
+            return {
+                index: index,
+                remainder: item.remainder
+            };
+
+        })
+        .sort(function (a, b) {
+
+            return b.remainder - a.remainder;
+
+        });
+
+
+    for (let i = 0; i < remainingMinutes; i++) {
+
+        allocations[remainderOrder[i].index].minutes++;
+
+    }
 
 
     /* GENERATE DAILY TIMETABLE */
@@ -669,8 +744,7 @@ document.getElementById("studyForm")
 
         subjects.forEach(function (subject, index) {
 
-            const allocatedMinutes =
-                baseMinutes + (index < extraMinutes ? 1 : 0);
+            const allocatedMinutes = allocations[index].minutes;
 
 
             /* SUBJECT PRIORITY */
